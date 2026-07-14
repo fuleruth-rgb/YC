@@ -1,0 +1,183 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --taupe-dark:#4a3f35;
+    --taupe-mid:#8a7a68;
+    --gold:#a6957f;
+    --cream:#f7f4ee;
+    --cream-2:#efe9df;
+    --ink:#2b2622;
+    --green:#5c6b52;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    font-family:'Montserrat', Arial, sans-serif;
+    background:#fdfbf8;
+    color:var(--ink);
+    padding:56px 24px 64px 24px;
+  }
+  .wrap{ max-width:1000px; margin:0 auto; }
+
+  .section-head{ text-align:center; margin-bottom:48px; }
+  .section-head h2{
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:700;
+    font-size:42px;
+    color:var(--taupe-dark);
+  }
+  .section-head h2 .accent{ color:var(--gold); }
+  .section-head p{
+    margin-top:14px;
+    font-size:18px;
+    color:#6b6154;
+    font-weight:400;
+  }
+
+  .cards{ display:flex; gap:24px; flex-wrap:nowrap; justify-content:center; align-items:stretch; }
+  .card{
+    flex:1 1 0;
+    min-width:0;
+    max-width:440px;
+    background:var(--cream);
+    border-radius:22px;
+    padding:32px 26px;
+    box-shadow:0 14px 34px rgba(74,63,53,0.10);
+    border:1px solid #e6dfd0;
+    display:flex;
+    flex-direction:column;
+  }
+  .card.featured{
+    background:linear-gradient(165deg,#4a3f35 0%, #5a4c3f 100%);
+    box-shadow:0 20px 44px rgba(74,63,53,0.28);
+  }
+
+  .card .tag{
+    font-size:15px; font-weight:800; letter-spacing:1.5px; color:var(--gold);
+    text-transform:uppercase;
+    font-family:'Montserrat', Arial, sans-serif;
+  }
+  .card h3{
+    margin-top:10px;
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:700;
+    font-size:28px;
+    color:var(--ink);
+  }
+  .card.featured h3{ color:#f7f4ee; }
+
+  .card .price-label{ margin-top:20px; font-size:16px; color:#8a7a68; font-weight:600; }
+  .card.featured .price-label{ color:#cbbca3; }
+  .card .price{ display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+  .card .price .cur{ font-size:19px; font-weight:700; color:var(--taupe-dark); }
+  .card.featured .price .cur{ color:#f0e8d8; }
+  .card .price .amt{ font-size:46px; font-weight:800; color:var(--taupe-dark); letter-spacing:-1px; }
+  .card.featured .price .amt{ color:#ffffff; }
+
+  .visa-badge{
+    margin-top:18px;
+    display:inline-flex; align-items:center; gap:10px;
+    background:#ece4d3; border-radius:30px; padding:9px 20px;
+    align-self:flex-start;
+  }
+  .card.featured .visa-badge{ background:rgba(255,255,255,0.12); }
+  .visa-badge .num{ font-size:20px; font-weight:800; color:var(--taupe-dark); }
+  .card.featured .visa-badge .num{ color:#f0e8d8; }
+  .visa-badge .lbl{ font-size:15px; font-weight:700; color:#6b5f50; text-transform:uppercase; letter-spacing:0.5px; }
+  .card.featured .visa-badge .lbl{ color:#d8c6a3; }
+
+  .card ul{ list-style:none; margin-top:26px; flex-grow:1; }
+  .card ul li{
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:16.5px; font-weight:600; color:#3a332b;
+    margin-bottom:14px; line-height:1.35;
+  }
+  .card.featured ul li{ color:#f0ece2; }
+  .card ul li .check{
+    width:20px; height:20px; border-radius:50%; background:var(--green);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .card.featured ul li .check{ background:#b89b74; }
+  .card ul li .check svg{ width:11px; height:11px; }
+
+  .cta{
+    margin-top:26px;
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:var(--taupe-dark);
+    color:#fff;
+    font-weight:700;
+    font-family:'Montserrat', Arial, sans-serif;
+    font-size:16px;
+    padding:15px 20px;
+    border-radius:12px;
+    transition:opacity 0.2s ease;
+  }
+  .cta:hover{ opacity:0.85; }
+  .card.featured .cta{
+    background:#f7f4ee;
+    color:var(--taupe-dark);
+  }
+
+  @media (max-width:560px){
+    .cards{ flex-wrap:wrap; }
+    .card{ flex:1 1 100%; max-width:100%; }
+  }
+
+  @media (max-width:480px){
+    body{ padding:40px 16px; }
+    .section-head h2{ font-size:32px; }
+    .card{ padding:28px 24px; }
+  }
+
+  @media (min-width:561px) and (max-width:820px){
+    .card h3{ font-size:23px; }
+    .card .price .amt{ font-size:36px; }
+    .card ul li{ font-size:14.5px; }
+    .card{ padding:24px 18px; }
+  }
+</style>
+<div class="wrap">
+
+  <div class="section-head">
+    <h2>Freezone Packages, <span class="accent">Simplified</span></h2>
+    <p>Transparent pricing. No hidden fees. Choose the package that fits your stage.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="tag">Freezone Package</div>
+      <h3>No Visa</h3>
+      <div class="price-label">Starting from</div>
+      <div class="price"><span class="cur">AED</span><span class="amt">4,888</span></div>
+      <div class="visa-badge"><span class="num">0</span><span class="lbl">Visa</span></div>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>Trade license &amp; bank account support</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>Flexi desk lease included</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>All setup &amp; PRO fees included</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>100% remote process</li>
+      </ul>
+      <a class="cta" href="https://wa.me/971585589834" target="_blank" rel="noopener">Get Started</a>
+    </div>
+
+    <div class="card featured">
+      <div class="tag">Freezone Package</div>
+      <h3>With 1 Visa</h3>
+      <div class="price-label">All-inclusive, from</div>
+      <div class="price"><span class="cur">AED</span><span class="amt">14,624</span></div>
+      <div class="visa-badge"><span class="num">1</span><span class="lbl">Visa</span></div>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>Everything in the No Visa package</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>1 residency visa included</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>Medical, Emirates ID &amp; stamping</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg></span>Dedicated relationship manager</li>
+      </ul>
+      <a class="cta" href="https://wa.me/971585589834" target="_blank" rel="noopener">Get Started</a>
+    </div>
+
+  </div>
+</div>
